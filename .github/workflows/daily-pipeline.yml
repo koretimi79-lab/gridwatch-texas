@@ -1,0 +1,29 @@
+name: daily-pipeline
+on:
+  schedule: [{ cron: "15 11 * * *" }]     # every day 11:15 UTC
+  workflow_dispatch:                      # adds a "Run workflow" button
+permissions:
+  contents: read
+concurrency: daily-pipeline               # never two runs at once
+jobs:
+  run:
+    # Scheduled runs stay off until the repository variable PIPELINE_ENABLED is "true".
+    if: github.event_name == 'workflow_dispatch' || vars.PIPELINE_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Check that the secrets are set
+        run: |
+          test -n "$EIA_API_KEY" || { echo "::error::Add the EIA_API_KEY secret"; exit 1; }
+          test -n "$DATABASE_URL" || { echo "::error::Add the DATABASE_URL secret"; exit 1; }
+        env:
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      - run: python pipeline.py --source live   # extract -> validate -> load -> forecast
+        env:
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}

@@ -1,0 +1,100 @@
+{
+  "data": {
+    "demand_hours": 43159,
+    "weather_hours": 43255,
+    "from": "2022-01-01 00:00:00+00:00",
+    "to": "2026-12-06 06:00:00+00:00"
+  },
+  "validation": {
+    "hours": 8760,
+    "same_hour_yesterday": 4.42,
+    "guide features, predict MW": 3.87,
+    "guide features, predict change": 3.81,
+    "all features, predict MW": 3.36,
+    "all features, predict change": 3.14
+  },
+  "chosen": "all features, predict change",
+  "test": {
+    "hours": 8767,
+    "gradient_boosting": 2.74,
+    "no_weather": 4.08,
+    "same_hour_yesterday": 4.16,
+    "same_hour_last_week": 7.69,
+    "ercot_day_ahead": 1.77
+  },
+  "real_weather_test": {
+    "hours": 1416,
+    "gradient_boosting": 2.69,
+    "real_forecast_weather": 2.84,
+    "real_forecast_uncorrected": 3.16,
+    "same_hour_yesterday": 3.92,
+    "ercot_day_ahead": 1.21,
+    "from": "2026-10-08 07:00:00+00:00",
+    "to": "2026-12-06 06:00:00+00:00"
+  },
+  "analysis": {
+    "error_on_holidays": 3.5,
+    "error_on_other_days": 2.72,
+    "error_by_month": {
+      "2025-11": 6.15,
+      "2025-12": 3.04,
+      "2026-01": 3.8,
+      "2026-02": 2.47,
+      "2026-03": 3.26,
+      "2026-04": 2.88,
+      "2026-05": 3.42,
+      "2026-06": 2.72,
+      "2026-07": 1.99,
+      "2026-08": 1.75,
+      "2026-09": 2.16,
+      "2026-10": 2.96,
+      "2026-11": 2.49,
+      "2026-12": 2.17
+    },
+    "worst_days": {
+      "2026-05-09": 8.38,
+      "2026-01-24": 8.11,
+      "2026-10-16": 7.03,
+      "2026-10-14": 6.56,
+      "2026-01-18": 6.45
+    },
+    "weekday_peak_mw_by_daily_mean_temp_c_2026": {
+      "(-10, 5]": {
+        "peak_mw": 74964,
+        "days": 2
+      },
+      "(10, 15]": {
+        "peak_mw": 56298,
+        "days": 21
+      },
+      "(15, 18]": {
+        "peak_mw": 53496,
+        "days": 17
+      },
+      "(18, 21]": {
+        "peak_mw": 57046,
+        "days": 26
+      },
+      "(21, 24]": {
+        "peak_mw": 60610,
+        "days": 46
+      },
+      "(24, 27]": {
+        "peak_mw": 71142,
+        "days": 41
+      },
+      "(27, 30]": {
+        "peak_mw": 83767,
+        "days": 76
+      },
+      "(30, 33]": {
+        "peak_mw": 90323,
+        "days": 3
+      },
+      "(5, 10]": {
+        "peak_mw": 60203,
+        "days": 10
+      }
+    }
+  }
+}
